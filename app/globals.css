@@ -1,15 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F5F1E5;
-  /* Warm, premium cream background */
-  --foreground: #1e1b18;
-  /* Rich dark charcoal text */
+  --background: #F5F1E5; /* Warm, premium cream background */
+  --foreground: #1e1b18; /* Rich dark charcoal text */
+  --card-bg: #FBFAF9;
+  --card-border: #f4f4f5; /* zinc-100 equivalent */
+  --text-muted: #71717a; /* zinc-500 equivalent */
+  --postit-bg: #fefdf4;
+  --postit-border: rgba(251, 191, 36, 0.2); /* border-amber-100/50 equivalent */
+  --postit-text: #78350f; /* text-amber-950/90 equivalent */
+  --postit-author: #4b5563; /* text-gray-600 equivalent */
+  --postit-link: #ea580c; /* text-orange-600 equivalent */
+}
+
+[data-theme="dark"] {
+  --background: #0B0F19; /* Sleek midnight/dark slate */
+  --foreground: #F1F5F9; /* Cool slate-100 text */
+  --card-bg: #111827; /* Rich deep slate card bg */
+  --card-border: #1F2937; /* Dark gray-800 border */
+  --text-muted: #9CA3AF; /* gray-400 text */
+  --postit-bg: #1E1B4B; /* Deep indigo-950 */
+  --postit-border: rgba(99, 102, 241, 0.4); /* Indigo-500 border with opacity */
+  --postit-text: #E0E7FF; /* Indigo-100 text */
+  --postit-author: #94A3B8; /* slate-400 author text */
+  --postit-link: #38BDF8; /* Sky-400 link text */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-text-muted: var(--text-muted);
+  --color-postit-bg: var(--postit-bg);
+  --color-postit-border: var(--postit-border);
+  --color-postit-text: var(--postit-text);
+  --color-postit-author: var(--postit-author);
+  --color-postit-link: var(--postit-link);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -18,6 +45,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 /* Post-it Note lifting paper curl effect */
